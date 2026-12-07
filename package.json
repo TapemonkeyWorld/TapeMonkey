@@ -1,0 +1,8 @@
+{
+  "name": "tapemonkey-tapeout-review",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.18.0"},
+  "scripts": {"review": "node review-check.mjs", "review:live": "node review-check.mjs --live"},
+  "dependencies": {"ethers": "6.17.0"}
+}
