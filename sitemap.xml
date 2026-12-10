@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://tapemonkeyworld.github.io/TapeMonkey/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://tapemonkeyworld.github.io/TapeMonkey/demo-share-v1.jpg</video:thumbnail_loc>
+      <video:title>TapeMonkey gameplay demo | X Layer TapeOut Accelerate</video:title>
+      <video:description>Explore circuits, character art, the photo studio and Signal Town in the TapeMonkey game prototype.</video:description>
+      <video:content_loc>https://github.com/TapemonkeyWorld/TapeMonkey/releases/download/tapeout-2026/tapemonkey-hackathon-demo.mp4</video:content_loc>
+      <video:duration>160</video:duration>
+      <video:publication_date>2026-12-07T04:56:49Z</video:publication_date>
+    </video:video>
+  </url>
+</urlset>
