@@ -1,3 +1,5 @@
+// Install Pixi's static shader sync helpers so the site can keep script-src 'self'.
+import 'pixi.js/unsafe-eval'
 import { Application, Container, Sprite, Texture, RendererType } from 'pixi.js'
 import { StageLens } from './lens'
 import {
