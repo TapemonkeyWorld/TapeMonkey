@@ -1,0 +1,18 @@
+{
+  "name": "signal-realm-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "local": "hardhat node --hostname 127.0.0.1"
+  },
+  "devDependencies": {
+    "hardhat": "2.30.0",
+    "@nomicfoundation/hardhat-ethers": "3.1.4",
+    "@openzeppelin/contracts": "5.6.1",
+    "ethers": "6.17.0",
+    "solc": "0.8.35"
+  }
+}

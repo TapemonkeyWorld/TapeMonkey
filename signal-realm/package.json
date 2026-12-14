@@ -1,0 +1,60 @@
+{
+  "name": "tapemonkey-signal-realm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev:game": "node scripts/dev.mjs",
+    "start": "tsx game-server/src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "build:all": "npm run typecheck && vite build && esbuild game-server/src/index.ts --bundle --platform=node --packages=external --format=esm --outfile=game-server/dist/index.mjs --sourcemap",
+    "test:sim": "tsx scripts/balance-sim.ts",
+    "test:server": "tsx --test game-server/tests/*.test.ts",
+    "test:client": "tsx --test game-client/src/qa/*.test.ts",
+    "test:shared": "tsx --test shared/tests/*.test.ts",
+    "test:contracts": "npm --prefix contracts test && tsx contracts/local-smoke.ts",
+    "install:contracts": "npm --prefix contracts ci",
+    "test:e2e": "tsx scripts/smoke.ts",
+    "test:visual": "tsx scripts/visual.ts",
+    "test:infra": "node scripts/check-infra.mjs --built",
+    "deploy:xlayer:mainnet": "npm --prefix contracts run compile && tsx scripts/deploy-xlayer.ts mainnet",
+    "deploy:xlayer:testnet": "npm --prefix contracts run compile && tsx scripts/deploy-xlayer.ts testnet"
+  },
+  "dependencies": {
+    "dotenv": "^17",
+    "ethers": "^6.16.0",
+    "express": "^5",
+    "jose": "^6",
+    "lucide-react": "^1",
+    "pg": "^8",
+    "pixi.js": "8.23.0",
+    "qrcode": "^1.5.4",
+    "react": "^19",
+    "react-dom": "^19",
+    "siwe": "^3",
+    "three": "0.187.0",
+    "tsx": "^4",
+    "ws": "^8",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "@types/express": "^5",
+    "@types/node": "^24",
+    "@types/pg": "^8",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
+    "@types/ws": "^8",
+    "esbuild": "^0.27.0",
+    "playwright": "^1.58.0",
+    "prettier": "^3",
+    "typescript": "~5.9.3",
+    "vite": "^7",
+    "yaml": "^2"
+  }
+}

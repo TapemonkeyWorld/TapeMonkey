@@ -4,6 +4,12 @@ Turn on two switches to learn a NAND gate, then use circuits as toys inside a sh
 
 **Watch the 2 min 40 sec product demo** with Mandarin narration and burned-in Chinese and English subtitles. [Watch in your browser](https://tapemonkeyworld.github.io/TapeMonkey/) · [Download the 1080p master](https://github.com/TapemonkeyWorld/TapeMonkey/releases/download/tapeout-2026/tapemonkey-hackathon-demo.mp4)
 
+## Signal Realm multiplayer playtest
+
+[Play in English](https://tapemonkey.world/realm/?lang=en) · [中文试玩](https://tapemonkey.world/realm/?lang=zh) · [Game source and local setup](./signal-realm/)
+
+Visit the same city with friends, build a three-monkey squad and extract your loot. The playtest uses guest accounts and test items. It requires no wallet or payment.
+
 ## Try the prototype
 
 | What to try | Entry |

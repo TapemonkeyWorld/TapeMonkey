@@ -1,0 +1,90 @@
+name: signal-realm
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: realm
+      POSTGRES_DB: realm
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD to a random URL-safe password}"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "realm", "-d", "realm"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [database]
+
+  game-server:
+    build:
+      context: .
+      target: game-server
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      NODE_ENV: production
+      PORT: "8787"
+      HOST: 0.0.0.0
+      BOT_COUNT: "${BOT_COUNT:-32}"
+      GAME_URL: "https://${GAME_DOMAIN:?set GAME_DOMAIN without a scheme}"
+      DATABASE_URL: "${DATABASE_URL:-postgresql://realm:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/realm}"
+      JWT_SECRET: "${JWT_SECRET:?set a random JWT_SECRET of at least 32 characters}"
+      ADMIN_WALLETS: "${ADMIN_WALLETS:-}"
+      TRANSACTION_SIGNER_KEY: "${TRANSACTION_SIGNER_KEY:-}"
+      XLAYER_NETWORK: "${XLAYER_NETWORK:-mainnet}"
+      XLAYER_MAINNET_RPC: "${XLAYER_MAINNET_RPC:-}"
+      XLAYER_TESTNET_RPC: "${XLAYER_TESTNET_RPC:-}"
+      XLAYER_LEGACY_RPC: "${XLAYER_LEGACY_RPC:-}"
+      XLAYER_CONFIRMATIONS: "${XLAYER_CONFIRMATIONS:-2}"
+      XLAYER_FEED_TTL_SECONDS: "${XLAYER_FEED_TTL_SECONDS:-3600}"
+      XLAYER_CRYSTAL_FEED: "${XLAYER_CRYSTAL_FEED:-}"
+      XLAYER_BEM_FEED: "${XLAYER_BEM_FEED:-}"
+      XLAYER_OKB_FEED: "${XLAYER_OKB_FEED:-}"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/health',{signal:AbortSignal.timeout(3000)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
+    volumes:
+      - ./deployments:/realm/deployments:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [edge, database]
+
+  caddy:
+    build:
+      context: .
+      target: caddy
+    restart: unless-stopped
+    environment:
+      GAME_DOMAIN: "${GAME_DOMAIN:?set GAME_DOMAIN without a scheme}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      game-server:
+        condition: service_healthy
+    networks: [edge]
+
+networks:
+  edge: {}
+  database:
+    internal: true
+volumes:
+  postgres_data: {}
+  caddy_data: {}
+  caddy_config: {}
+

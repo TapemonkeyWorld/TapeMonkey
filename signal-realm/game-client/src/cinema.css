@@ -1,0 +1,671 @@
+/* Light on engraved brass. All text stays live for localization and scaling. */
+.realm {
+  --serif: 'Baskerville', 'Times New Roman', 'STSong', 'Songti SC', 'SimSun', serif;
+  --brass: #edcc8c;
+  --ivory: #fff5d9;
+  --rim: 1px solid #e9cc9047;
+}
+.opening-screen,
+.recruit-screen {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: #092026;
+  color: var(--ivory);
+}
+.recruit-screen {
+  z-index: 25;
+  animation: focus-hall 0.32s ease-out both;
+}
+@keyframes focus-hall {
+  from {
+    opacity: 0;
+  }
+}
+.start-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -4;
+  pointer-events: none;
+}
+.opening-screen:before,
+.recruit-screen:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+}
+.opening-screen:before {
+  background:
+    linear-gradient(90deg, #03181e72, transparent 46%),
+    linear-gradient(0deg, #04131965, transparent 19%, transparent 84%, #05121633);
+}
+.recruit-screen:before {
+  background:
+    linear-gradient(270deg, #051619af, transparent 45%),
+    linear-gradient(0deg, #040e13ba, transparent 23%, transparent 84%, #0a191d4d);
+}
+.sun-dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+.sun-dust i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 1px #ffc14a;
+  background: #fff3c7;
+  animation: updraft 11s linear infinite;
+}
+.sun-dust i:nth-child(6n) {
+  width: 4px;
+  height: 4px;
+  filter: blur(1.6px);
+}
+@keyframes updraft {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(55px, -16vh);
+  }
+}
+.opening-screen header,
+.recruit-screen > header {
+  position: absolute;
+  top: max(4.6vh, env(safe-area-inset-top));
+  left: max(4vw, env(safe-area-inset-left));
+  right: max(4vw, env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+}
+.realm-brand,
+.opening-screen nav,
+.recruit-screen > header span {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.realm-brand {
+  letter-spacing: 0.21em;
+  font-size: clamp(11px, 1vw, 19px);
+  font-weight: 600;
+  text-shadow: 0 2px 8px #0a141e;
+}
+.realm-brand svg {
+  color: var(--brass);
+}
+.realm .opening-screen nav button,
+.recruit-screen > header button,
+.recruit-screen > header span {
+  border: var(--rim);
+  border-radius: 32px;
+  min-height: 42px;
+  background: #0f1d26a8;
+  color: var(--ivory);
+  box-shadow: none;
+  padding: 8px 16px;
+  backdrop-filter: blur(12px);
+  font-weight: 500;
+}
+.realm .opening-screen nav button:first-child {
+  width: 42px;
+  padding: 0;
+}
+.realm .opening-screen nav button:hover,
+.realm .recruit-screen > header button:hover {
+  color: #fff;
+  background: #223a3c;
+}
+.start-copy,
+.hall-copy,
+.opening-screen .sr-wallet {
+  position: absolute;
+  text-align: center;
+  top: 51%;
+  transform: translateY(-50%);
+  left: 5.6%;
+  width: 33%;
+  animation: copy-rise 0.85s ease-out both;
+}
+@keyframes copy-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+.opening-screen .sr-wallet {
+  width: min(500px, 90vw);
+  text-align: start;
+  animation: none;
+  max-height: 72dvh;
+  top: 55%;
+  border: var(--rim);
+  backdrop-filter: blur(16px);
+  background: #091d22e0;
+}
+.opening-edition {
+  display: block;
+  color: #f5d597;
+  font: 500 clamp(12px, 1.04vw, 24px) var(--serif);
+  letter-spacing: 0.46em;
+  padding-left: 0.46em;
+  line-height: 1.6;
+}
+.start-copy h1,
+.hall-copy h2,
+.crew-results h2 {
+  font: normal clamp(40px, 6.85vw, 190px)/1.32 var(--serif);
+  letter-spacing: 0.065em;
+  padding-left: 0.065em;
+  margin: 0.06em 0 0.09em;
+  background: linear-gradient(#fffbed 19%, #ffedc8 57%, #dca462 90%);
+  color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 4px 7px #26120465);
+  -webkit-text-stroke: 0.012em #ffebb164;
+}
+.start-copy h1 {
+  font-family: 'STKaiti', 'KaiTi', 'Kaiti SC', var(--serif);
+  font-weight: 500;
+  line-height: 1.45;
+}
+.en .start-copy h1 {
+  font-family: var(--serif);
+  font-size: 5.35vw;
+  letter-spacing: -0.035em;
+  line-height: 1.42;
+  white-space: nowrap;
+}
+.engraving {
+  font: normal clamp(14px, 1.42vw, 34px)/1.4 var(--serif);
+  letter-spacing: 0.42em;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  padding-left: 0.42em;
+  color: var(--brass);
+}
+.en .engraving {
+  letter-spacing: 0.12em;
+  padding-left: 0.12em;
+}
+.engraving:before,
+.engraving:after {
+  content: '';
+  height: 7px;
+  width: 18%;
+  max-width: 120px;
+  background: linear-gradient(90deg, transparent, #fbe0a4);
+  clip-path: polygon(0 42%, 94% 42%, 97% 0, 100% 50%, 97% 100%, 94% 58%, 0 58%);
+}
+.engraving:after {
+  transform: scaleX(-1);
+  margin-left: -0.42em;
+}
+.start-controls {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 1.3vh, 16px);
+  align-items: center;
+  margin-top: clamp(28px, 9vh, 128px);
+}
+.start-controls button,
+.recruit-actions button {
+  border-radius: 5px;
+  letter-spacing: 0.1em;
+  min-height: clamp(42px, 5.4vh, 66px);
+  font-size: clamp(13px, 1vw, 22px);
+  background: #142425c7;
+  border: 1px solid #d6bf8a8a;
+  color: #fff1c5;
+  font-weight: 500;
+}
+.realm .start-controls .ingot,
+.realm .recruit-actions .primary,
+.realm .hud .cargo button.primary {
+  background: linear-gradient(108deg, #e4bb79, #ffe9b5 45%, #f0cd8a 87%, #dfbd81);
+  border: 1px solid #fbe6b1;
+  color: #302113;
+  box-shadow:
+    0 4px 22px #20100538,
+    inset 0 0 0 3px #f8e39882,
+    inset 0 0 0 4px #87551f69;
+  font-weight: 650;
+}
+.realm .start-controls .ingot {
+  width: 56%;
+  min-width: 200px;
+  font-size: clamp(15px, 1.16vw, 26px);
+  letter-spacing: 0.4em;
+  padding-left: calc(13px + 0.4em);
+}
+.en .start-controls .ingot {
+  letter-spacing: 0.06em;
+}
+.ingot svg {
+  position: absolute;
+  right: 9%;
+  stroke-width: 1.4;
+}
+.realm .start-controls .wallet-link {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ivory);
+  font-size: clamp(12px, 0.8vw, 18px);
+  min-height: 36px;
+  text-shadow: 0 1px 6px #121819;
+}
+.realm .start-controls button:hover,
+.realm .recruit-actions button:hover,
+.realm .hud .cargo .primary:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 22px #ffd47642;
+  translate: 0 -1px;
+}
+.start-copy small,
+.rarity-rates {
+  display: block;
+  margin-top: 2.5vh;
+  color: #e8eee9c9;
+  font:
+    400 clamp(11px, 0.76vw, 16px)/1.6 'Segoe UI',
+    sans-serif;
+  text-shadow: 0 1px 6px #020911;
+}
+.hall-copy {
+  width: 29%;
+  right: 6%;
+  left: auto;
+  top: 50.5%;
+}
+.hall-copy h2 {
+  font-size: 5vw;
+}
+.en .hall-copy h2 {
+  font-size: 4vw;
+  letter-spacing: -0.035em;
+}
+.hall-copy .engraving {
+  font-size: clamp(13px, 1.08vw, 24px);
+}
+.hall-gauges {
+  margin: 6vh auto;
+  width: 93%;
+}
+.pity {
+  margin-block: 2.4vh;
+}
+.pity label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(12px, 0.95vw, 19px);
+  font-weight: 450;
+  letter-spacing: 0.055em;
+}
+.pity span {
+  font: 1.2em var(--serif);
+  color: #f9d99b;
+  font-variant-numeric: tabular-nums;
+}
+.pity > div {
+  background: #d9ffec29;
+  height: 3px;
+  margin-top: 12px;
+}
+.pity i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #daac6c, #ffe6a5);
+  box-shadow: 0 0 9px #dfbd8166;
+}
+.recruit-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.recruit-actions button {
+  flex: 1;
+  padding: 10px 7px;
+  letter-spacing: 0.03em;
+  font-size: clamp(12px, 0.9vw, 21px);
+}
+.en .recruit-actions button {
+  letter-spacing: 0;
+}
+.recruit-actions button.primary {
+  flex: 1.22;
+}
+.rarity-rates {
+  white-space: nowrap;
+}
+.host-voice {
+  position: absolute;
+  left: 5%;
+  bottom: 7.5%;
+  font: 400 clamp(16px, 1.38vw, 32px)/1.5 var(--serif);
+  letter-spacing: 0.05em;
+  text-shadow:
+    0 2px 5px #061512,
+    0 0 13px #071816;
+}
+.host-voice b {
+  display: block;
+  font:
+    500 0.85em 'Segoe UI',
+    sans-serif;
+  color: #ffdc8f;
+  letter-spacing: 0.18em;
+  margin-bottom: 6px;
+}
+.host-voice b:after {
+  content: '';
+  display: inline-block;
+  width: 80px;
+  height: 1px;
+  vertical-align: middle;
+  margin-left: 14px;
+  background: linear-gradient(90deg, #ffdc8f, transparent);
+}
+.recruit-screen .sr-reveal {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: #091b21;
+}
+.recruit-screen .sr-reveal i {
+  height: min(55vw, 48vh);
+  border-width: 3px;
+}
+.crew-results {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#07161bdd, #132529e8 60%, #071319e8);
+  backdrop-filter: blur(19px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 2.5vh;
+  padding: 4.6vh 3vw;
+}
+.crew-results h2 {
+  font-size: clamp(23px, 3.6vh, 54px);
+  width: 100%;
+  line-height: 1.6;
+}
+.crew-scroll {
+  align-content: safe center;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.crew-results .draws {
+  max-width: min(90vw, 146vh);
+  margin: 0 auto;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vh, 22px);
+}
+.crew-results .draws:has(> :only-child) {
+  grid-template-columns: 1fr;
+  width: min(44vh, 68vw);
+}
+.crew-results .unit {
+  background: #182a2e9e;
+  text-align: center;
+  padding: 0 0 13px;
+  gap: 12px;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.crew-results .unit p {
+  margin: 6px auto;
+}
+.crew-results .unit strong {
+  font-size: clamp(13px, 1.65vh, 21px);
+  letter-spacing: 0.035em;
+}
+.crew-results .unit:not(:has([data-rarity='N'])):has([data-rarity^='SSR'], [data-rarity='MYTHIC']) {
+  box-shadow: inset 0 -55px 85px #dfaa4340;
+  border-color: #ffe09570;
+}
+.crew-scroll:has(.sr-poster) {
+  align-content: start;
+}
+.crew-results .unit .unit-art {
+  width: 100%;
+}
+.crew-results .sr-poster {
+  max-width: min(460px, 56vh);
+  margin: 2vh auto;
+}
+.crew-results .recruit-actions {
+  width: min(93vw, 710px);
+  margin: 0 auto;
+}
+@media (min-aspect-ratio: 2/1) {
+  .start-copy {
+    width: 30%;
+  }
+  .start-copy h1 {
+    font-size: 5.8vw;
+  }
+  .hall-gauges {
+    margin: 3vh auto;
+  }
+  .start-backdrop {
+    object-position: 50% 32%;
+  }
+}
+@media (max-aspect-ratio: 3/2) {
+  .opening-screen .start-backdrop {
+    object-position: 62% 50%;
+  }
+  .opening-screen:before {
+    background: linear-gradient(90deg, #031a20dd, transparent 60%);
+  }
+  .start-copy {
+    left: 3.5%;
+    width: 39%;
+  }
+  .hall-copy {
+    right: 4%;
+    width: 34%;
+  }
+  .recruit-screen .start-backdrop {
+    object-position: 32% 50%;
+  }
+  .recruit-screen:before {
+    background: linear-gradient(270deg, #06191d 5%, transparent 55%);
+  }
+}
+@media (max-height: 660px), (max-width: 980px) {
+  .opening-screen header,
+  .recruit-screen > header {
+    top: max(3.5vh, env(safe-area-inset-top));
+  }
+  .start-controls {
+    margin-top: 6vh;
+  }
+  .start-copy,
+  .hall-copy {
+    top: 54%;
+  }
+  .start-copy small,
+  .rarity-rates {
+    font-size: 10px;
+    margin-top: 1.5vh;
+  }
+  .start-copy .engraving {
+    font-size: 14px;
+  }
+  .realm-brand svg {
+    width: 29px;
+  }
+  .realm .opening-screen nav button,
+  .recruit-screen > header button,
+  .recruit-screen > header span {
+    padding: 5px 10px;
+    min-height: 34px;
+    font-size: 12px;
+  }
+  .realm .opening-screen nav button:first-child {
+    width: 34px;
+  }
+  .hall-gauges {
+    margin: 3.5vh auto;
+  }
+  .pity > div {
+    margin-top: 6px;
+  }
+  .hall-copy {
+    width: 35%;
+    right: 3%;
+  }
+  .hall-copy h2 {
+    font-size: clamp(26px, 7.6vh, 40px);
+  }
+  .recruit-actions {
+    gap: 7px;
+  }
+  .recruit-actions button {
+    min-height: 38px;
+  }
+  .crew-results {
+    gap: 1.6vh;
+  }
+  .crew-results .draws {
+    max-width: 92vw;
+    gap: 10px;
+  }
+  .crew-results .unit {
+    font-size: 12px;
+  }
+}
+@media (max-height: 450px) {
+  .start-copy h1 {
+    font-size: 13.7vh;
+  }
+  .en .start-copy h1 {
+    font-size: 5.4vw;
+  }
+  .start-copy .engraving {
+    font-size: 12px;
+  }
+  .start-controls {
+    margin-top: 4vh;
+    gap: 0;
+  }
+  .start-copy small {
+    margin-top: 2px;
+  }
+  .opening-edition {
+    font-size: 10px;
+  }
+  .en .recruit-actions button {
+    font-size: 11px;
+  }
+  .host-voice {
+    bottom: 6%;
+    font-size: 14px;
+  }
+  .hall-copy .engraving {
+    display: none;
+  }
+  .hall-copy {
+    top: 55%;
+    width: 34%;
+  }
+  .crew-results .sr-poster {
+    max-width: 85vw;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .opening-screen .start-backdrop,
+  .recruit-screen .start-backdrop {
+    height: 63%;
+    object-position: 93% 42%;
+  }
+  .recruit-screen .start-backdrop {
+    object-position: 26% 50%;
+  }
+  .opening-screen:before,
+  .recruit-screen:before {
+    background: linear-gradient(#01141980, transparent 14%, transparent 40%, #092026 63%);
+  }
+  .start-copy,
+  .hall-copy {
+    top: auto;
+    bottom: max(4.2vh, env(safe-area-inset-bottom));
+    left: 5%;
+    width: 90%;
+    transform: none;
+  }
+  .start-copy h1 {
+    font-size: min(8vh, 15vw);
+  }
+  .en .start-copy h1 {
+    font-size: min(6.5vh, 14vw);
+  }
+  .start-controls {
+    margin-top: 3.4vh;
+  }
+  .recruit-screen .host-voice {
+    top: 46%;
+    font-size: 15px;
+    bottom: auto;
+  }
+  .hall-copy h2 {
+    font-size: 5vh;
+  }
+  .en .hall-copy h2 {
+    font-size: min(10vw, 5vh);
+  }
+  .hall-gauges {
+    margin: 2vh auto;
+  }
+  .pity {
+    margin-block: 1.2vh;
+  }
+  .hall-copy .engraving {
+    display: none;
+  }
+  .rarity-rates {
+    font-size: clamp(9px, 2.5vw, 15px);
+  }
+  .crew-results .draws {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .crew-results h2 {
+    font-size: 18px;
+  }
+  .crew-results {
+    padding-top: 11vh;
+  }
+  .crew-results .recruit-actions button {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sun-dust {
+    display: none;
+  }
+}

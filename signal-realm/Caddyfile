@@ -1,0 +1,34 @@
+{$GAME_DOMAIN} {
+  encode zstd gzip
+  header {
+    -Server
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Strict-Transport-Security "max-age=31536000"
+  }
+
+  @backend path /api /api/* /ws /health
+  handle @backend {
+    reverse_proxy game-server:8787
+  }
+  @assets path /assets/*
+  handle @assets {
+    root * /srv/realm
+    header Cache-Control "public, max-age=31536000, immutable"
+    file_server
+  }
+  @art path /art/* /town/* /hd/* /architecture/* /actors/* /foundry/* /geology/* /panoramas.png /expedition.png /observatory.png
+  handle @art {
+    root * /srv/realm
+    header Cache-Control "public, max-age=86400"
+    file_server
+  }
+  handle {
+    root * /srv/realm
+    try_files {path} /index.html
+    header Cache-Control "no-cache"
+    file_server
+  }
+}
+

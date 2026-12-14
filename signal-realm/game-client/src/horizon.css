@@ -1,0 +1,727 @@
+/* Floating compass and crew instruments */
+.realm.clean-frame > :is(.hud, .chat-tab, .sr-chat, .welcome, .rift, .cutin) {
+  display: none;
+}
+.realm .hud {
+  --cap: clamp(16px, 2vw, 38px);
+  --smoke: linear-gradient(140deg, #273337a6, #161624cb);
+  --glint: 1px solid #fde5b141;
+  box-shadow: none;
+}
+.realm .hud:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0f172856, transparent 13%, transparent 83%, #10162662);
+  z-index: -1;
+}
+.realm
+  .hud
+  :is(
+    .citynav,
+    .sidetray,
+    .top-actions,
+    .nav-actions,
+    .skillbar,
+    .combat-title,
+    .location button,
+    .cargo:has(strong)
+  ),
+.realm .chat-tab {
+  background: var(--smoke, linear-gradient(130deg, #242634ac, #101422c9));
+  border: var(--glint, 1px solid #fde5b141);
+  box-shadow:
+    inset 0 1px 4px #fffbe912,
+    0 6px 16px #190d2614;
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+  color: #fff3d3;
+}
+.realm .hud :is(.citynav, .sidetray, .top-actions, .nav-actions) button {
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  border-radius: 32px;
+  min-height: 37px;
+  font-weight: 500;
+}
+.realm .hud :is(.citynav, .sidetray, .top-actions, .nav-actions) button:is(:hover, :focus-visible) {
+  background: #ffe2a821;
+  color: #ffebb4;
+}
+.realm .hud :is(.citynav, .sidetray, .top-actions, .nav-actions) button[aria-pressed='true'] {
+  color: #c8ff97;
+  background: #acff5f26;
+}
+.realm .hud :is(.citynav, .sidetray, .top-actions) button svg {
+  color: var(--ivory);
+  stroke-width: 1.5;
+  width: 19px;
+  height: 19px;
+}
+.realm .hud :is(.citynav, .sidetray) button {
+  width: 42px;
+  min-height: 42px;
+  gap: 0;
+  padding: 0;
+}
+.realm .hud :is(.citynav, .sidetray) button span {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: #0e1624e3;
+  border: var(--glint);
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-size: 13px;
+  color: #ffefcc;
+}
+.realm .hud .citynav button span {
+  top: calc(100% + 9px);
+}
+.realm .hud .sidetray button span {
+  left: calc(100% + 9px);
+}
+.realm .hud :is(.citynav, .sidetray) button:is(:hover, :focus-visible) span {
+  display: block;
+}
+.realm .hud :is(.citynav, .sidetray) button:is(:hover, :focus-visible) svg,
+.realm .hud [data-testid='summon'] svg {
+  color: #ffd182;
+}
+.realm .hud :is(.citynav, .sidetray) {
+  z-index: 2;
+  gap: 3px;
+}
+.realm .hud .sidetray button:last-child {
+  min-height: 27px;
+}
+.realm .hud .top-actions {
+  padding: 3px 6px;
+  gap: 1px;
+}
+.realm .hud .top-actions button {
+  min-width: 37px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.realm .hud .pilot,
+.realm .hud .squad {
+  background: linear-gradient(100deg, #12222bd9, #151523a8 70%, #15152350);
+  border: var(--glint);
+  border-right-color: transparent;
+  border-radius: 52px 9px 9px 52px;
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 12px #eee6bd07;
+}
+.realm .hud .pilot {
+  padding: 6px 19px 6px 6px;
+  letter-spacing: 0.04em;
+}
+.realm .hud .face {
+  border-radius: 50%;
+  border: 1.5px solid #fcd488;
+  transform: none;
+  width: 61px;
+  height: 61px;
+  box-shadow: 0 0 0 3px #e1af4123;
+}
+.realm .hud .face img,
+.realm .hud .squad img {
+  object-fit: cover;
+  object-position: right center;
+  border-radius: 50%;
+}
+.realm .hud .vitals:not(.ep) {
+  background: #132229;
+  height: 12px;
+  line-height: 12px;
+}
+.realm .hud .vitals i {
+  background: linear-gradient(90deg, #2daa85, #b4ec75);
+}
+.realm .hud .vitals.ep i {
+  background: linear-gradient(90deg, #5594ad, #8de2ff);
+}
+.realm .hud .pilot .row {
+  color: #f4d592;
+}
+.realm .hud .pilot .row b {
+  color: #e0faff;
+}
+.realm .hud .location {
+  align-items: end;
+  top: calc(var(--cap) + 55px);
+  gap: 8px;
+}
+.realm .hud .location button {
+  font-weight: 500;
+  padding: 7px 14px;
+  min-height: 35px;
+}
+.realm .location small {
+  color: #ffe7b1;
+}
+.realm .hud .location .radar {
+  width: clamp(106px, 7.5vw, 145px);
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  opacity: 0.9;
+}
+.realm .hud .location > small {
+  align-self: center;
+  border-radius: 20px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.realm .hud .combat-title {
+  padding: 12px 32px;
+  gap: 1px;
+  border-radius: 6px 6px 32px 32px;
+  background: linear-gradient(165deg, #101829b8, #1512209c);
+}
+.realm .hud .combat-title b {
+  font: 600 18px/1.35 var(--serif);
+  color: var(--ivory);
+  letter-spacing: 0.15em;
+}
+.realm .hud time {
+  color: var(--brass);
+  font:
+    550 1em 'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.04em;
+  margin-left: 7px;
+}
+.realm .hud .combat-title span {
+  font-weight: 400;
+  color: #ead9c1;
+}
+.realm .hud .nav-actions {
+  padding: 6px;
+  gap: 4px;
+  border-radius: 12px;
+}
+.realm .hud .nav-actions button {
+  justify-content: flex-start;
+  gap: 10px;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.realm .hud .nav-actions button:last-child {
+  justify-content: center;
+}
+.realm .hud .nav-actions button svg {
+  height: 16px;
+  width: 16px;
+  stroke-width: 1.6;
+}
+.realm .hud .nav-actions button[data-testid='return'] {
+  color: #e2af9c;
+  font-size: 12px;
+  border-top: 1px solid #e4cd9b32;
+}
+.realm .hud .squad {
+  border-radius: 17px;
+  padding: 6px 10px;
+}
+.realm .hud .squad button {
+  font-weight: 500;
+}
+.realm .hud .squad img {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #ffdb87b3;
+}
+.realm .hud .squad small {
+  color: #cef69a;
+}
+.realm .hud .bonds {
+  background: none;
+  border-top: 1px solid #ffdb8747;
+  border-radius: 0;
+  padding: 4px 4px 0;
+  margin-top: 2px;
+}
+.realm .hud .cargo:has(strong) {
+  border-radius: 14px;
+  padding: 12px;
+  gap: 4px;
+}
+.realm .hud .cargo button:not(.primary) {
+  background: #131824a8;
+  border: var(--glint);
+  font-weight: 500;
+  color: var(--ivory);
+  border-radius: 7px;
+}
+.realm .hud.peace .cargo {
+  flex-direction: row;
+  gap: 8px;
+}
+.realm .hud .cargo .primary {
+  letter-spacing: 0.14em;
+  border-radius: 6px;
+}
+.realm .hud .skillbar {
+  padding: 7px 12px 12px;
+  gap: 13px;
+  border-radius: 70px;
+}
+.realm .hud .skillbar button {
+  width: clamp(52px, 3.3vw, 68px);
+  border-width: 1px;
+  box-shadow:
+    inset 0 0 13px #c1d7f317,
+    0 2px 6px #0b101950;
+}
+.realm .hud .skillbar button:not(:last-child) {
+  background: linear-gradient(160deg, #202d40, #171624);
+  border-color: #ddf0e569;
+  color: #e9f3fc;
+}
+.realm .hud .skillbar svg {
+  stroke-width: 1.6;
+  width: 44%;
+  height: 44%;
+}
+.realm .hud .skillbar kbd {
+  white-space: nowrap;
+  min-width: max-content;
+  background: #111722;
+  border-color: #ccb68866;
+  color: #f3dbae;
+  font-weight: 500;
+  font-size: 11px;
+}
+.realm .hud .skillbar button:hover {
+  border-color: #f6e684;
+}
+.realm .hud .skillbar button:disabled svg {
+  visibility: hidden;
+}
+.realm .hud .news {
+  top: calc(var(--cap) + 67px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.realm .hud.battle .news {
+  top: calc(var(--cap) + 104px);
+}
+.realm .news span {
+  border: 0;
+  background: linear-gradient(105deg, transparent, #122029a8 12%, #171d26bd 50%, #14222cb0 88%, transparent);
+  padding: 7px 42px;
+  color: #ffebb1;
+  text-shadow: 0 2px 4px #0e1329;
+}
+.realm .chat-tab {
+  left: clamp(16px, 2vw, 38px);
+  bottom: calc(clamp(16px, 2vw, 38px) + 104px);
+  min-height: 35px;
+  font-weight: 500;
+}
+.realm button.welcome.primary {
+  border: 1px solid #f5d58d;
+  background: linear-gradient(130deg, #123c3ceb, #142830e8);
+  color: #ffdf9e;
+  box-shadow:
+    inset 0 0 18px #f1d7982b,
+    0 1px 22px #542c182b;
+}
+.realm button.welcome.primary:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: #ffdf88;
+  box-shadow: 0 0 13px #ffca61;
+}
+.realm .rift {
+  top: calc(14vh + 10px);
+  left: clamp(16px, 2vw, 38px);
+}
+@media (pointer: fine) and (min-width: 951px) and (min-height: 551px) {
+  .realm .battle:has(~ .rift) .nav-actions {
+    top: 61%;
+  }
+}
+.realm .hud .face img.family-headshot,
+.realm .hud .squad img.family-headshot {
+  background: radial-gradient(circle at 34% 25%, #f8ce84, #966237 65%, #332728);
+  object-fit: cover;
+  object-position: 50% top;
+}
+.realm .hud .face img.family-headshot {
+  transform: scale(1.65);
+  transform-origin: 50% 15%;
+}
+@media (max-width: 1200px), (max-height: 680px) {
+  .realm .hud {
+    --cap: 14px;
+  }
+  .realm .hud :is(.citynav, .sidetray) button {
+    width: 35px;
+    min-height: 35px;
+  }
+  .realm .hud .top-actions button {
+    padding: 4px 7px;
+    min-height: 34px;
+    min-width: 34px;
+  }
+  .realm .hud .pilot {
+    padding: 4px 12px 4px 4px;
+  }
+  .realm .hud .face {
+    width: 46px;
+    height: 46px;
+  }
+  .realm .hud .squad {
+    padding: 4px;
+  }
+  .realm .hud .squad img {
+    width: 31px;
+    height: 31px;
+  }
+  .realm .hud .cargo .primary {
+    font-size: 14px;
+    padding: 9px 14px;
+  }
+  .realm .hud .location {
+    top: calc(var(--cap) + 46px);
+  }
+  .realm .hud .skillbar {
+    gap: 7px;
+  }
+}
+@media (pointer: coarse), (max-width: 950px), (max-height: 550px) {
+  .realm .hud {
+    --cap: 8px;
+  }
+  .realm .hud .squad {
+    padding: 2px 7px;
+    top: 85px;
+    bottom: auto;
+    border-radius: 10px;
+  }
+  .realm .hud .squad button {
+    display: inline-block;
+    padding: 1px 4px;
+    text-align: left;
+  }
+  .realm .hud .squad img,
+  .realm .hud .bonds {
+    display: none;
+  }
+  .realm .hud .squad small {
+    margin-top: 0;
+  }
+  .realm .hud .pilot {
+    gap: 6px;
+  }
+  .realm .hud .face {
+    width: 40px;
+    height: 40px;
+  }
+  .realm .hud .vitals {
+    width: 102px;
+    margin: 3px 0;
+  }
+  .realm .hud .top-actions {
+    padding: 2px 4px;
+    gap: 0;
+  }
+  .realm .hud .top-actions button {
+    padding: 3px 6px;
+    min-width: 28px;
+    min-height: 30px;
+    font-size: 10px;
+  }
+  .realm .hud :is(.citynav, .sidetray, .top-actions) button svg {
+    width: 16px;
+    height: 16px;
+  }
+  .realm .hud :is(.citynav, .sidetray) button {
+    width: 34px;
+    min-width: 34px;
+    min-height: 33px;
+  }
+  .realm .hud :is(.citynav, .sidetray) button span {
+    display: none !important;
+  }
+  .realm .hud .location {
+    top: 49px;
+  }
+  .realm .hud .location button {
+    min-height: 29px;
+    padding: 4px 9px;
+  }
+  .realm .hud .location .radar {
+    width: 80px;
+  }
+  .realm .hud .location > small {
+    display: none;
+  }
+  .realm .hud .skillbar {
+    gap: 6px;
+  }
+  .realm .hud .skillbar button {
+    width: 43px;
+    min-height: 43px;
+  }
+  .realm .hud .combat-title {
+    padding: 5px 14px;
+    gap: 0;
+  }
+  .realm .hud .combat-title b {
+    font-size: 13px;
+  }
+  .realm .hud .nav-actions {
+    padding: 3px;
+  }
+  .realm .hud .nav-actions button {
+    min-height: 35px;
+    font-size: 11px;
+    padding: 4px 6px;
+    gap: 3px;
+  }
+  .realm .hud .nav-actions svg {
+    display: none;
+  }
+  .realm .hud .cargo:has(strong) {
+    padding: 6px;
+  }
+  .realm .hud.peace .cargo {
+    bottom: 12px;
+  }
+  .realm .hud .cargo button.primary {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .realm .hud .news,
+  .realm .hud.battle .news {
+    max-width: 42vw;
+    top: 68px;
+    font-size: 10px;
+  }
+  .realm .news span {
+    padding: 4px 14px;
+  }
+  .realm .hud .cargo small {
+    font-size: 10px;
+  }
+  .realm .chat-tab {
+    left: 9px;
+    top: 133px;
+    bottom: auto;
+    right: auto;
+  }
+  .realm .rift {
+    top: 37%;
+    left: 8px;
+  }
+}
+@media (orientation: landscape) and (max-width: 950px), (max-height: 510px) {
+  .realm .rift {
+    left: auto;
+    right: 8px;
+    top: 36%;
+  }
+  .realm .hud .squad {
+    top: 76px;
+  }
+  .realm .hud .squad button {
+    min-height: 30px;
+  }
+  .realm .hud :is(.sidetray, .nav-actions) {
+    flex-direction: row;
+    top: auto;
+    transform: none;
+    overflow-x: auto;
+    bottom: 11px;
+    left: 148px;
+  }
+  .realm .hud .sidetray {
+    max-width: calc(100vw - 449px);
+  }
+  .realm .hud .nav-actions {
+    max-width: calc(100vw - 419px);
+  }
+  .realm .hud .combat-title {
+    white-space: normal;
+    text-align: center;
+  }
+  .realm .hud .nav-actions button {
+    flex: none;
+  }
+  .realm .hud .skillbar {
+    padding: 6px 9px 10px;
+  }
+  .realm .hud .cargo button {
+    padding: 5px 8px;
+  }
+  .realm .peace ~ .chat-tab {
+    bottom: 14px;
+    top: auto;
+    left: 51%;
+    right: auto;
+  }
+  .realm .battle ~ .chat-tab {
+    top: 123px;
+    right: auto;
+    left: 8px;
+  }
+  .realm .peace ~ .welcome {
+    left: 50%;
+    bottom: 20%;
+    top: auto;
+  }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .realm .hud .top-actions button {
+    min-width: 26px;
+    padding: 4px;
+  }
+  .realm .hud .pilot {
+    padding-left: 11px;
+    border-radius: 13px;
+  }
+  .realm .hud .location {
+    top: 54px;
+  }
+  .realm .hud .location .radar {
+    width: 68px;
+  }
+  .realm .hud .combat-title {
+    top: 150px;
+  }
+  .realm .battle:has(~ .rift) .location,
+  .realm .battle:has(~ .rift) .combat-title {
+    display: none;
+  }
+  .realm .hud .news,
+  .realm .hud.battle .news {
+    top: 214px;
+    max-width: 95vw;
+  }
+  .realm .hud .squad {
+    top: 90px;
+  }
+  .realm .hud .nav-actions {
+    top: 35%;
+    max-height: 32vh;
+  }
+  .realm .hud .sidetray {
+    top: 33%;
+    max-height: none;
+  }
+  .realm .hud.peace .cargo {
+    bottom: 34px;
+  }
+  .realm .chat-tab {
+    top: 148px;
+    right: 12px;
+    left: auto;
+  }
+  .realm .rift {
+    top: 17%;
+    left: 10px;
+  }
+  .realm .rift ~ .chat-tab {
+    display: none;
+  }
+  .realm .hud.battle:has(~ .rift) .nav-actions {
+    top: 42%;
+    max-height: 23vh;
+  }
+}
+/* The welcome ribbon already communicates ticket delivery on smaller screens. */
+.realm .welcome ~ .toast {
+  bottom: auto;
+  top: 15%;
+  background: #101b22ce;
+  border-color: #eacf904f;
+  backdrop-filter: blur(10px);
+}
+.realm .toast {
+  border-radius: 18px;
+  background: #111924e0;
+  backdrop-filter: blur(12px);
+  border-color: #eacf904f;
+}
+@media (max-width: 950px) and (orientation: landscape), (max-height: 510px) {
+  .realm .welcome ~ .toast {
+    top: 16%;
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+  .realm .peace .news {
+    top: 26%;
+  }
+  .realm .hud .location .event {
+    max-width: 140px;
+  }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .realm .welcome ~ .toast {
+    top: auto;
+    bottom: 16%;
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  .realm .peace ~ .chat-tab {
+    left: auto;
+    right: 8px;
+    bottom: 64px;
+  }
+  .realm .hud .sidetray {
+    max-width: calc(100vw - 345px);
+  }
+  .realm .hud .nav-actions {
+    max-width: calc(100vw - 419px);
+  }
+}
+@media (pointer: coarse) and (min-width: 951px) and (orientation: landscape) {
+  .realm .hud .nav-actions {
+    max-width: calc(100vw - 500px);
+  }
+  .realm .hud .sidetray {
+    max-width: calc(100vw - 430px);
+  }
+  .realm .hud .sidetray button {
+    min-height: 38px;
+  }
+  .realm .hud.peace .cargo {
+    bottom: 9px;
+  }
+  .realm .rift {
+    top: 25%;
+  }
+}
+@media (pointer: coarse) {
+  .realm .hud .skillbar kbd {
+    display: none;
+  }
+  .realm .hud .skillbar small {
+    display: block;
+    position: absolute;
+    bottom: -7px;
+    z-index: 1;
+    border-radius: 6px;
+    font-size: 10px;
+    letter-spacing: 0;
+    font-weight: 500;
+    color: #ffe8b1;
+    background: #101827;
+    border: 1px solid #d6be7d44;
+    padding: 1px 4px;
+    white-space: nowrap;
+  }
+}
