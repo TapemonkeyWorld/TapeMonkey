@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => {
       include: [
         'qrcode',
         'pixi.js',
+        'pixi.js/unsafe-eval',
         'three',
         'three/addons/loaders/GLTFLoader.js',
         'three/addons/utils/SkeletonUtils.js',
